@@ -46,7 +46,7 @@ export const useCountryStore = create<CountryStore>()(
         try {
           set({ loading: true, error: '' });
           const data = await fetchCountryList();
-          await sleep(3000);
+          // await sleep(3000);
           set({
             countries: data,
             visibleCountries: data.slice(0, PAGE_SIZE),
@@ -63,7 +63,7 @@ export const useCountryStore = create<CountryStore>()(
         try {
           set({ detailLoading: true, error: '', selectedCountry: null });
           const data = await fetchCountryDetail(countryCode);
-          await sleep(3000);
+          // await sleep(3000);
           if (data && data.length > 0) {
             set({ selectedCountry: data[0] });
           } else {
